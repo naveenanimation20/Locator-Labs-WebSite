@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locator Labs - Download</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .download-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            font-size: 1.8rem;
+        }
+
+        .notice-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            color: #856404;
+        }
+
+        .notice-box strong {
+            color: #664d03;
+        }
+
+        /* Chrome Extension Section */
+        .chrome-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .chrome-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+        }
+
+        .chrome-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(66, 133, 244, 0.5);
+        }
+
+        .chrome-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Desktop App Section */
+        .desktop-section h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .desktop-section .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .download-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .download-card .os-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .download-card h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .download-card .version {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .download-card .file-info {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+        }
+
+        .install-note {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .releases-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .releases-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .releases-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .download-section {
+                padding: 25px;
+            }
+
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Locator Labs</h1>
+            <p>Powerful locator tools for test automation</p>
+        </header>
+
+        <main class="download-section">
+            <!-- Notice Box -->
+            <div class="notice-box">
+                <strong>Note:</strong> If your organization blocks Chrome extensions, you can download our Desktop App instead. It works on Mac, Windows, and Linux!
+            </div>
+
+            <!-- Chrome Extension Section -->
+            <section class="chrome-section">
+                <h2 class="section-title">
+                    <span class="icon">🌐</span>
+                    Chrome Extension
+                </h2>
+                <a href="https://chromewebstore.google.com/detail/pnhechapnnbmfjfalmigcloihbpfebpg" class="chrome-btn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm0 19.2c-3.96 0-7.2-3.24-7.2-7.2S8.04 4.8 12 4.8s7.2 3.24 7.2 7.2-3.24 7.2-7.2 7.2z"/>
+                    </svg>
+                    Add to Chrome - It's Free
+                </a>
+            </section>
+
+            <!-- Desktop App Section -->
+            <section class="desktop-section">
+                <h2 class="section-title">
+                    <span class="icon">💻</span>
+                    Desktop App
+                </h2>
+                <p class="subtitle">Download the standalone app for your operating system</p>
+
+                <div class="download-grid">
+                    <!-- macOS -->
+                    <div class="download-card">
+                        <div class="os-icon">🍎</div>
+                        <h3>macOS</h3>
+                        <div class="version">Version 1.0.0</div>
+                        <div class="file-info">Universal (Intel & Apple Silicon)</div>
+                        <a href="https://github.com/naveenanimation20/Locator-Labs-App-Releases/releases/download/1.0/LocatorLabs-1.0.0-universal.dmg" class="download-btn">
+                            <span>⬇️</span> Download .dmg
+                        </a>
+                        <p class="install-note">Right-click and select "Open" for first launch</p>
+                    </div>
+
+                    <!-- Windows -->
+                    <div class="download-card">
+                        <div class="os-icon">🪟</div>
+                        <h3>Windows</h3>
+                        <div class="version">Version 1.0.0</div>
+                        <div class="file-info">Windows 10/11 (64-bit)</div>
+                        <a href="https://github.com/naveenanimation20/Locator-Labs-App-Releases/releases/download/1.0/LocatorLabs.Setup.1.0.0.exe" class="download-btn">
+                            <span>⬇️</span> Download .exe
+                        </a>
+                        <p class="install-note">Run the installer and follow the prompts</p>
+                    </div>
+
+                    <!-- Linux -->
+                    <div class="download-card">
+                        <div class="os-icon">🐧</div>
+                        <h3>Linux</h3>
+                        <div class="version">Version 1.0.0</div>
+                        <div class="file-info">AppImage (Universal)</div>
+                        <a href="https://github.com/naveenanimation20/Locator-Labs-App-Releases/releases/download/1.0/LocatorLabs-1.0.0.AppImage" class="download-btn">
+                            <span>⬇️</span> Download .AppImage
+                        </a>
+                        <p class="install-note">Run: chmod +x LocatorLabs-1.0.0.AppImage</p>
+                    </div>
+                </div>
+
+                <div class="releases-link">
+                    <a href="https://github.com/naveenanimation20/Locator-Labs-App-Releases/releases" target="_blank" rel="noopener">
+                        View all releases on GitHub →
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Locator Labs. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
